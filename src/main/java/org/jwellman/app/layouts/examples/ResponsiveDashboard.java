@@ -51,7 +51,19 @@ import org.jwellman.swing.text.FancyCaret;
  * It is presented as the center panel within a ToolbarLayout
  * to simply present a more finished example.
  * 
+ * Note:  There is an option to use my custom ResponsiveLayout class,
+ * but it is not normally enabled for this class.  This class is more of
+ * a proof of concept how to almost get responsiveness using "classical"
+ * Swing layout managers and thus serves as an example of what is possible.
  * 
+ * To see a slightly better example that uses ResponsiveLayout,
+ * see ResponsiveDashbaord2; however, note that ultimately I think
+ * ResponsiveLayout has limitations and/or particular use cases. 
+ * Most of the time, my new FluidLayout layout manager should now 
+ * be preferred in these use cases (but at the time of this writing,
+ * I have not incoporated that into this project).
+ * 
+ * @author rwellman
 SOLARIZED HEX     16/8 TERMCOL  XTERM/HEX   L*A*B      RGB         HSB
 --------- ------- ---- -------  ----------- ---------- ----------- -----------
 base03    #002b36  8/4 brblack  234 #1c1c1c 15 -12 -12   0  43  54 193 100  21
@@ -70,7 +82,7 @@ violet    #6c71c4 13/5 brmagenta 61 #5f5faf 50  15 -45 108 113 196 237  45  77
 blue      #268bd2  4/4 blue      33 #0087ff 55 -10 -45  38 139 210 205  82  82
 CYAN      #2aa198  6/6 CYAN      37 #00afaf 60 -35 -05  42 161 152 175  74  63
 green     #859900  2/2 green     64 #5f8700 60 -20  65 133 153   0  68 100  60
- * @author rwellman
+ 
  *
  */
 @SuppressWarnings("unused")

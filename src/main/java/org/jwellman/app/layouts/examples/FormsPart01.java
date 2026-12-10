@@ -330,27 +330,48 @@ public class FormsPart01 extends ToolbarLayout implements ActionListener, Scroll
 
 		if (oldlayout) container.add(panel); else center.add(panel);
 
-		panel = p();
-		panel.setLayout(new BoxLayout(panel, BoxLayout.PAGE_AXIS));		
+        panel = p();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.PAGE_AXIS));     
 
-		    label = l("Which Days?"); 
-			panel.add(label);	
+            label = l("Which Days?"); 
+            panel.add(label);   
 
-			cbox = cbox("Monday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_M);
-			cbox = cbox("Tuesday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_T);
-			cbox = cbox("Wednesday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_W);
-			cbox = cbox("Thursday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_R);
-			cbox = cbox("Friday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_F);
+            cbox = cbox("Monday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_M);
+            cbox = cbox("Tuesday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_T);
+            cbox = cbox("Wednesday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_W);
+            cbox = cbox("Thursday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_R);
+            cbox = cbox("Friday"); panel.add(cbox); cbox.setMnemonic(KeyEvent.VK_F);
 
-		if (oldlayout) container.add(panel); else center.add(panel);
-		
+        if (oldlayout) container.add(panel); else center.add(panel);
+
+            JScrollPane jsp = this.createCustomList();
+            jsp.setMaximumSize(new Dimension(250, 250));
+            jsp.setPreferredSize(new Dimension(250, 250));
+
+
+        if (oldlayout) container.add(panel); else center.add(jsp);
+        
 		// ========== SOUTH ==========
 		south.add(new JButton("Save"));
 		south.add(new JButton("Cancel"));
     	
 		if (oldlayout) {} else container.add(Box.createHorizontalGlue());
 
-		return container;
+        // ========== EAST ==========
+        panel = p(false);
+        panel.setLayout(new BoxLayout(panel, BoxLayout.PAGE_AXIS));
+
+        Dimension size = new Dimension(300, 0);
+        tab = new Box.Filler(size,size,size);
+        panel.add(tab);
+        
+        jsp = this.createCustomList();
+		panel.add(jsp);
+
+        p2.add(panel, BorderLayout.EAST);
+
+        // ========== done ==========
+        return container;
 	}
 
 	private JCheckBox cbox(String string) {
@@ -520,8 +541,13 @@ public class FormsPart01 extends ToolbarLayout implements ActionListener, Scroll
 	}
 
 	private JScrollPane createCustomList() {
+	    // Option/style 3 currently requires an adjustment inside ListItem::createDemoDescription()
+	    int style = 3;
 		XList list = new XList();
-		list.createDemoContent(50, 1); // (100, 0);
+		list.createDemoContent(50, style); // (100, 0);
+		
+		if (style == 3) list.setBackground(DARK_GRAY);
+		
 		return list;
 	}
 
